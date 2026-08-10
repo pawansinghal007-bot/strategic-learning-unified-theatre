@@ -241,7 +241,7 @@ Rationale:
 
 ### Closed By
 
-Branch `cleanup/remove-legacy-knowledge-handlers` — commit TBD (to be filled post-merge).
+Branch `cleanup/remove-legacy-knowledge-handlers` — commit `73d51fbb`.
 
 **Scope of removal (grew beyond original backend-only scope, per Step 1 re-verification):**
 
