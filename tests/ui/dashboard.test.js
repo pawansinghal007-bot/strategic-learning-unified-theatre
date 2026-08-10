@@ -149,15 +149,6 @@ function buildDOM() {
     <button id="reset-workspace-quota-daily"></button>
     <button id="clear-workspace-quota-usage"></button>
 
-    <!-- knowledge -->
-    <input id="knowledge-base-dir" value="" />
-    <input id="knowledge-query" value="" />
-    <input id="knowledge-filter" value="" />
-    <div id="knowledge-output"></div>
-    <table><tbody id="knowledge-results-body"></tbody></table>
-    <button id="knowledge-ingest-btn"></button>
-    <button id="knowledge-search-btn"></button>
-
     <!-- routing buttons -->
     <button id="load-unified-view"></button>
     <button id="refresh-routing-history"></button>
@@ -1451,89 +1442,6 @@ describe("risks-scan-image click", () => {
     await vi.waitFor(() =>
       expect(document.getElementById("risks-output").textContent).toContain(
         "image scan error",
-      ),
-    );
-  });
-});
-
-// ─── runKnowledgeSearch (via knowledge-search-btn click) ──────────────────────
-
-describe("runKnowledgeSearch (via knowledge-search-btn click)", () => {
-  it("renders search results into knowledge-results-body", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: 0.9,
-          sprint: "S60",
-          feature_area: "security",
-          section: "drift",
-          path: "a.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "drift";
-    document.getElementById("knowledge-filter").value = "";
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(
-        document.getElementById("knowledge-results-body").querySelectorAll("tr")
-          .length,
-      ).toBe(1),
-    );
-    expect(document.getElementById("knowledge-output").textContent).toContain(
-      '"sprint": "S60"',
-    );
-  });
-
-  it("formats score to 3 decimal places in the row", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: 0.12345,
-          sprint: "S59",
-          feature_area: "fa",
-          section: "sec",
-          path: "b.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "test";
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(
-        document.getElementById("knowledge-results-body").querySelectorAll("tr")
-          .length,
-      ).toBe(1),
-    );
-    expect(
-      document
-        .getElementById("knowledge-results-body")
-        .querySelectorAll("tr")[0].textContent,
-    ).toContain("0.123");
-  });
-});
-
-// ─── knowledge-ingest-btn click ───────────────────────────────────────────────
-
-describe("knowledge-ingest-btn click", () => {
-  it("calls workspaceKnowledge.ingest and writes output", async () => {
-    globalThis.workspaceKnowledge = {
-      ingest: vi.fn().mockResolvedValue({ ok: true, docs: 5 }),
-      search: vi.fn(),
-    };
-    document.getElementById("knowledge-base-dir").value = "/kb";
-    document
-      .getElementById("knowledge-ingest-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(document.getElementById("knowledge-output").textContent).toContain(
-        '"docs": 5',
       ),
     );
   });
@@ -4015,41 +3923,6 @@ describe("renderRisks edge cases", () => {
   });
 });
 
-// ─── runKnowledgeSearch: non-number score branch (line 1553-1563) ────────────
-
-describe("runKnowledgeSearch non-number score", () => {
-  it("renders empty score cell when score is not a number", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: null,
-          sprint: "S1",
-          feature_area: "fa",
-          section: "s",
-          path: "p.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "test";
-    document.getElementById("knowledge-filter").value = "";
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(
-        document.getElementById("knowledge-results-body").querySelectorAll("tr")
-          .length,
-      ).toBe(1),
-    );
-    const firstCell = document
-      .getElementById("knowledge-results-body")
-      .querySelectorAll("tr")[0]
-      .querySelectorAll("td")[0];
-    expect(firstCell.textContent).toBe("");
-  });
-});
-
 // ─── runSecretsScan: truthy optional paths (lines 1435, 1471) ────────────────
 
 describe("runSecretsScan with all optional paths provided", () => {
@@ -4658,37 +4531,6 @@ describe("renderRisks null body guard", () => {
   });
 });
 
-// ─── runKnowledgeSearch null body guard (lines 1553, 1558-1563) ──────────────
-
-describe("runKnowledgeSearch null body guard", () => {
-  it("still writes output JSON when knowledge-results-body is absent", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: 0.8,
-          sprint: "S1",
-          feature_area: "fa",
-          section: "s",
-          path: "p.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "test";
-    document.getElementById("knowledge-filter").value = "";
-    await withoutElement("knowledge-results-body", async () => {
-      document
-        .getElementById("knowledge-search-btn")
-        .dispatchEvent(new global.window.Event("click"));
-      await vi.waitFor(() =>
-        expect(
-          document.getElementById("knowledge-output").textContent,
-        ).toContain('"sprint"'),
-      );
-    });
-  });
-});
-
 // ─── risks-scan-deps catch branch (line 1605) ────────────────────────────────
 // Already tested in earlier suite; ensure error text written with String(err)
 describe("risks-scan-deps catch writes String(err)", () => {
@@ -5186,37 +5028,6 @@ describe("renderRisks body null: f.file used, body absent (line 1518-1523)", () 
       );
     });
     expect(document.getElementById("risks-high").textContent).toBe("1");
-  });
-});
-
-// ─── runKnowledgeSearch body null guards individually (1558-1561) ─────────────
-
-describe("runKnowledgeSearch body.innerHTML null (line 1558)", () => {
-  it("writes output JSON even when body absent, non-number score (line 1553+1558)", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: undefined,
-          sprint: "S2",
-          feature_area: "fa",
-          section: "s",
-          path: "p.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "q";
-    document.getElementById("knowledge-filter").value = "";
-    await withoutElement("knowledge-results-body", async () => {
-      document
-        .getElementById("knowledge-search-btn")
-        .dispatchEvent(new global.window.Event("click"));
-      await vi.waitFor(() =>
-        expect(
-          document.getElementById("knowledge-output").textContent,
-        ).toContain('"sprint"'),
-      );
-    });
   });
 });
 
@@ -5922,37 +5733,6 @@ describe("renderRisks f.package||f.file empty (1511)", () => {
   });
 });
 
-// ─── runKnowledgeSearch body null + score=undefined (1558-1561) ───────────────
-
-describe("runKnowledgeSearch body null and score undefined (1558-1561)", () => {
-  it("does not throw when body absent and score is undefined", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: undefined,
-          sprint: "S3",
-          feature_area: "fa",
-          section: "s",
-          path: "p.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "test";
-    document.getElementById("knowledge-filter").value = "";
-    const el = document.getElementById("knowledge-results-body");
-    el?.remove();
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(document.getElementById("knowledge-output").textContent).toContain(
-        '"sprint"',
-      ),
-    );
-  });
-});
-
 // ─── risks-scan-deps/image catch branches (1605, 1631) ───────────────────────
 
 describe("risks-scan-deps catch branch with TypeError (1605)", () => {
@@ -6642,13 +6422,6 @@ describe("module-level null guards (elements absent at import)", () => {
         <table><tbody id="risks-table-body"></tbody></table>
         <button id="risks-scan-deps"></button>
         <button id="risks-scan-image"></button>
-        <input id="knowledge-query" value="" />
-        <input id="knowledge-filter" value="" />
-        <input id="knowledge-base-dir" value="" />
-        <div id="knowledge-output"></div>
-        <table><tbody id="knowledge-results-body"></tbody></table>
-        <button id="knowledge-search-btn"></button>
-        <button id="knowledge-ingest-btn"></button>
         <div id="metric-total">0</div>
         <div id="metric-success-rate">0</div>
         <div id="metric-error-rate">0</div>
@@ -6960,31 +6733,6 @@ describe("module-level null guards (elements absent at import)", () => {
       .dispatchEvent(new global.window.Event("click"));
     await vi.waitFor(() =>
       expect(document.getElementById("risks-total").textContent).toBe("1"),
-    );
-  });
-
-  it("runKnowledgeSearch: body null + undefined score (1558-1561)", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: undefined,
-          sprint: "S1",
-          feature_area: "fa",
-          section: "s",
-          path: "p.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "q";
-    document.getElementById("knowledge-results-body")?.remove();
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(document.getElementById("knowledge-output").textContent).toContain(
-        '"sprint"',
-      ),
     );
   });
 
@@ -7434,37 +7182,6 @@ describe("coverable branch coverage — remaining uncovered branches", () => {
       .dispatchEvent(new global.window.Event("click"));
     await vi.waitFor(() => {
       const body = document.getElementById("secrets-findings-body");
-      expect(body?.children.length).toBe(2);
-    });
-  });
-
-  // Lines 1383, 1391: runKnowledgeSearch — body exists → appends rows (BRDA:1383,1391)
-  it("runKnowledgeSearch: body exists → appends rows (BRDA:1383-1391)", async () => {
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: 0.95,
-          sprint: "S1",
-          feature_area: "auth",
-          section: "setup",
-          path: "docs/sprint1.md",
-        },
-        {
-          score: 0.82,
-          sprint: "S2",
-          feature_area: "ui",
-          section: "dashboard",
-          path: "docs/sprint2.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document.getElementById("knowledge-query").value = "authentication";
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() => {
-      const body = document.getElementById("knowledge-results-body");
       expect(body?.children.length).toBe(2);
     });
   });
@@ -8417,9 +8134,7 @@ describe("Group F — Security Functions", () => {
   });
 });
 
-// ─── GROUP G: Knowledge/Risk Functions (7 branches) ──────────────────────────
-// BRDA:1552,256,1,0 — runKnowledgeSearch: body null check
-// BRDA:1565,259,1,0 — runKnowledgeSearch: body null check in loop
+// ─── GROUP G: Risk Functions (5 branches) ────────────────────────────────────
 // BRDA:1612,271,1,0 — risks-scan-deps: empty target
 // BRDA:1613,272,1,0 — risks-scan-deps: minSev fallback
 // BRDA:1614,273,1,0 — risks-scan-deps: output null
@@ -8429,33 +8144,6 @@ describe("Group F — Security Functions", () => {
 describe("Group G — Knowledge/Risk Functions", () => {
   beforeEach(async () => {
     fns = await loadDashboardModule();
-  });
-
-  // BRDA:1552,256,1,0 & BRDA:1565,259,1,0 — runKnowledgeSearch: body null checks
-  it("runKnowledgeSearch: body missing → no error (BRDA:1552,256,1,0 & BRDA:1565,259,1,0)", async () => {
-    await import("../../src/ui/dashboard.js");
-    removeElementsById(["knowledge-results-body"]);
-    document.getElementById("knowledge-query").value = "test query";
-    globalThis.workspaceKnowledge = {
-      search: vi.fn().mockResolvedValue([
-        {
-          score: 0.95,
-          sprint: "S1",
-          feature_area: "auth",
-          section: "setup",
-          path: "docs/sprint1.md",
-        },
-      ]),
-      ingest: vi.fn(),
-    };
-    document
-      .getElementById("knowledge-search-btn")
-      .dispatchEvent(new global.window.Event("click"));
-    await vi.waitFor(() =>
-      expect(
-        document.getElementById("knowledge-output")?.textContent,
-      ).toContain('"score"'),
-    );
   });
 
   // BRDA:1612,271,1,0 — risks-scan-deps: empty target → error message

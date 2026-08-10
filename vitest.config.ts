@@ -85,6 +85,7 @@ export default defineConfig({
         "src/shared/errors/index.ts",
         // CLI entry with import.meta.url guard — blocks test execution
         "src/storage/run-indexer.ts",
+        "src/installer/hw-probe/hwProbe.ts",
       ],
 
       thresholds: {

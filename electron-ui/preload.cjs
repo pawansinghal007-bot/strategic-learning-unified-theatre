@@ -263,15 +263,6 @@ contextBridge.exposeInMainWorld("workspaceQuota", {
   },
 });
 
-contextBridge.exposeInMainWorld("workspaceKnowledge", {
-  ingest: (baseDir, featureArea) =>
-    ipcRenderer.invoke("knowledge:ingest", baseDir, featureArea),
-  search: (queryText, options) =>
-    ipcRenderer.invoke("knowledge:search", queryText, options),
-  buildPromptContext: (queryText, options) =>
-    ipcRenderer.invoke("knowledge:search", queryText, options),
-});
-
 contextBridge.exposeInMainWorld("secrets", {
   scan: (options) => ipcRenderer.invoke("secrets:scan", options),
 });

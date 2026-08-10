@@ -41,7 +41,6 @@ test.describe("Human Tester 8 launch smoke", () => {
     await expect(
       page.locator('[data-testid="security-overview-panel"]'),
     ).toBeVisible();
-    await expect(page.locator('[data-testid="knowledge-panel"]')).toBeVisible();
   });
 
   test("walkthrough flow starts in ready state", async () => {

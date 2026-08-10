@@ -30,7 +30,7 @@
 - **llama** (node bindings) — local GGUF model inference
 - **@xenova/transformers** — local embeddings
 - **onnxruntime-node** (optional) — ONNX model runtime
-- **@zilliz/milvus2-sdk-node** — Milvus vector DB client
+- **@zilliz/milvus2-sdk-node** — ~~Milvus vector DB client~~ **NOT a dependency** (removed with legacy knowledge-handlers.cjs; Qdrant is the active vector store via REST)
 - **@modelcontextprotocol/sdk** — MCP server/client
 
 ## Schema & Validation

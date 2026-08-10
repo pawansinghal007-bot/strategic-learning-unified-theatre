@@ -8,7 +8,7 @@
 > 102–105. Always include "Last verified: Sprint N" so drift is immediately
 > visible to the next agent session.
 
-**Last verified: fix/rag-production-readiness — vector-client pure-delegate fix — 2026-08-06**
+**Last verified: cleanup/remove-legacy-knowledge-handlers — Milvus knowledge handler removal — 2026-08-10**
 **Active branch:** `main`
 **Last committed sprint:** Sprint 118.5 — Qdrant retrieval consolidation (see Sprint 118.5 section below)
 **Last updated:** 2026-08-04 — Sprint 118.5 complete; searchChunks() consolidation, src/llm/qdrant-client.ts deleted, config defaults corrected
@@ -27,6 +27,23 @@
 - Context assembly is budget-aware in `src/shared/retrieval/context-assembler.js`, which dedupes and filters candidates before they are injected into prompts.
 - Relevant config knobs for the current stack: `EMBEDDING_MAX_RETRY_ATTEMPTS`, `EMBEDDING_RETRY_BASE_DELAY_MS`, `EMBEDDING_RETRY_MAX_DELAY_MS`, `RERANK_ENABLED`, `RERANK_CANDIDATE_POOL`, `RERANK_TOP_K`, `RERANK_ALPHA`, `RERANK_TIMEOUT_MS`, `HYBRID_RRF_K`, `HYBRID_TOP_K`, `MAX_CONTEXT_TOKENS`, `CONTEXT_HEADROOM_TOKENS`, `PARENT_EXPANSION_ENABLED`, and `PARENT_EXPANSION_MAX_CHARS`.
 - Production-readiness is materially improved relative to the earlier audit, but the branch still represents an improvement over the prior architecture rather than a full deployment claim.
+
+## Cleanup: Legacy Milvus Knowledge Handler Removal — 2026-08-10
+
+**Branch:** `cleanup/remove-legacy-knowledge-handlers`
+**Type:** Chore/cleanup — no feature changes, no new tests added.
+
+**What was removed:** The knowledge-handlers IPC surface (backend handler, main.cjs registration, preload.cjs exposure, types.d.ts interface, dashboard.html panel, dashboard.js event handlers) and all associated test coverage that was testing the now-dead code path. The `knowledge-search-btn` had been throwing `TypeError: getMilvusClient is not a function` since the Qdrant migration (commit `da3d55d1`). Working Qdrant search exists via a separate path (src/knowledge/ → MCP/CLI) that was never wired to this panel.
+
+**Files changed:** 11 files, −524 lines (net). See `docs/audits/open-items-plan.md` Item 4 for the full layer breakdown.
+
+**Suite state:** 2124 test files, 8 failing (all pre-existing, none in changeset). tsc: 0 errors. Grep audit: zero live source files retain knowledge panel references.
+
+**Open-items-plan.md:** Item 4 marked CLOSED.
+
+**Note:** `.tmp/strategic-learning-ingest-*.mjs` are also Milvus-era dead code but were left out of scope for this PR to keep the change clearly bounded.
+
+---
 
 ## Sprint 118 — Repo-Driven Training Corpus Generator — 2026-08-04
 

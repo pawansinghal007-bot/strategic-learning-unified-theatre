@@ -668,8 +668,6 @@ export function initDashboard() {
   const workspaceQuotaNotificationsOutput = document.getElementById(
     "workspace-quota-notifications-output",
   );
-  const knowledgeBaseDir = document.getElementById("knowledge-base-dir");
-  const knowledgeOutput = document.getElementById("knowledge-output");
   const securityOverviewOutput = document.getElementById(
     "security-overview-output",
   );
@@ -1345,17 +1343,6 @@ export function initDashboard() {
       }
     });
 
-  document
-    .getElementById("knowledge-ingest-btn")
-    ?.addEventListener("click", async () => {
-      const result = await globalThis.workspaceKnowledge.ingest(
-        knowledgeBaseDir?.value.trim() || undefined,
-        undefined,
-      );
-      if (knowledgeOutput) {
-        knowledgeOutput.textContent = JSON.stringify(result, null, 2);
-      }
-    });
 
   async function loadSecurityOverview() {
     const payload = {
@@ -1628,37 +1615,6 @@ export function initDashboard() {
     document.getElementById("risks-high").textContent = String(high);
   }
 
-  async function runKnowledgeSearch() {
-    const queryText = document.getElementById("knowledge-query").value.trim();
-    const filter =
-      document.getElementById("knowledge-filter").value.trim() || undefined;
-
-    const results = await globalThis.workspaceKnowledge.search(queryText, {
-      limit: 8,
-      minScore: 0.4,
-      filter,
-    });
-
-    document.getElementById("knowledge-output").textContent = JSON.stringify(
-      results,
-      null,
-      2,
-    );
-
-    const body = document.getElementById("knowledge-results-body");
-    if (body) body.innerHTML = "";
-    for (const row of results) {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-                  <td>${typeof row.score === "number" ? row.score.toFixed(3) : ""}</td>
-                  <td>${row.sprint ?? ""}</td>
-                  <td>${row.feature_area ?? ""}</td>
-                  <td>${row.section ?? ""}</td>
-                  <td>${row.path ?? ""}</td>
-                `;
-      if (body) body.appendChild(tr);
-    }
-  }
 
   document
     .getElementById("security-load-overview")
@@ -1681,9 +1637,6 @@ export function initDashboard() {
   document
     .getElementById("secrets-scan-btn")
     ?.addEventListener("click", runSecretsScan);
-  document
-    .getElementById("knowledge-search-btn")
-    ?.addEventListener("click", runKnowledgeSearch);
 
   document
     .getElementById("risks-scan-deps")

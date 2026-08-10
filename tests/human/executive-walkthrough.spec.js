@@ -71,9 +71,6 @@ test.describe("Human Tester 6 — executive walkthrough interactions", () => {
     await expect(
       page.locator('[data-testid="security-drift-panel"]'),
     ).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-output"]'),
-    ).toBeVisible();
     await expect(page.locator('[data-testid="timeline-output"]')).toBeVisible();
     await expect(
       page.locator('[data-testid="audit-trail-panel"]'),
