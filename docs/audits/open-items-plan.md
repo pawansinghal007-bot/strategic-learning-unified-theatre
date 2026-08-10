@@ -237,9 +237,29 @@ Rationale:
 
 ---
 
-## Item 4 — knowledge-handlers.cjs Still Registered in main.cjs
+## Item 4 — knowledge-handlers.cjs Still Registered in main.cjs ✅ CLOSED
 
-### Current Verified State
+### Closed By
+
+Branch `cleanup/remove-legacy-knowledge-handlers` — commit TBD (to be filled post-merge).
+
+**Scope of removal (grew beyond original backend-only scope, per Step 1 re-verification):**
+
+| Layer | What was removed |
+|-------|-----------------|
+| Backend handler | `electron-ui/ipc/knowledge-handlers.cjs` — deleted |
+| IPC registration | `electron-ui/main.cjs` — import + `registerKnowledgeHandlers()` call removed |
+| Preload exposure | `electron-ui/preload.cjs` — `workspaceKnowledge.ingest` / `workspaceKnowledge.search` removed |
+| Type definitions | `src/ui/types.d.ts` — `WorkspaceKnowledge` interface and `Window.workspaceKnowledge` removed |
+| Frontend panel | `src/ui/provider-dashboard.html` — entire Knowledge panel section removed (−58 lines) |
+| Frontend handlers | `src/ui/dashboard.js` — `runKnowledgeSearch` and knowledge-ingest-btn click handlers removed (−47 lines) |
+| Test coverage | `tests/ui/dashboard.test.js` — all `workspaceKnowledge`/`runKnowledgeSearch`/`knowledge-ingest-btn` test blocks removed |
+| Human-tester specs | `tests/human/executive-evidence.spec.js`, `executive-proof.spec.js`, `executive-walkthrough.spec.js`, `launch.spec.js` — `knowledge-panel`/`knowledge-output` `toBeVisible()` assertions removed |
+| Sprint smoke tests | `tests/sprint42-smoke.test.js`, `tests/sprint43-smoke.test.js` — knowledge channel assertions removed |
+
+**Root cause note (from commit message):** The search button had been throwing `TypeError: getMilvusClient is not a function` since the Qdrant migration (commit `da3d55d1`). The panel was broken from the moment Milvus was removed. Working Qdrant search already exists via a different path (`src/knowledge/`, retrieved through MCP/CLI); that separate path was never wired to this panel and remains untouched.
+
+### Original Verified State (retained for history)
 
 **CONFIRMED.** `electron-ui/ipc/knowledge-handlers.cjs` is dead code using legacy Milvus API, but still registered in `main.cjs` and exposed in `preload.cjs`.
 
@@ -298,14 +318,15 @@ Item 1 (Payload Indexes) ─────────┐
                                   │
 Item 3 (Observability/Status) ────┤──→ No hard dependencies between items
                                   │
-Item 4 (Dead Code Removal) ───────┘
+Item 4 (Dead Code Removal) ───────┘ ✅ CLOSED
                                   │
                                   └──→ Item 4 should be done LAST (cleanup after feature work)
 
 Note: Item 2 (Collection Population) is CLOSED — collection has 14,108 points.
+Note: Item 4 (Dead Code Removal) is CLOSED — see branch cleanup/remove-legacy-knowledge-handlers.
 ```
 
-**Recommendation:** Execute Items 1, 3 in any order (they are independent). Execute Item 4 last as a cleanup PR. Item 2 is CLOSED.
+**Recommendation:** Execute Items 1, 3 in any order (they are independent). Item 2 and Item 4 are CLOSED.
 
 ---
 
@@ -316,7 +337,7 @@ Note: Item 2 (Collection Population) is CLOSED — collection has 14,108 points.
 | 1   | No payload indexes               | [CONFIRMED by live query] | Low      | 1–2h   | Medium (performance at 14k points) |
 | 2   | Qdrant collection empty          | **CLOSED** — 14,108 pts   | N/A      | N/A    | N/A                                |
 | 3   | Observability gap                | [CONFIRMED]               | Very Low | 2–4h   | Low (logging suffices for desktop) |
-| 4   | knowledge-handlers.cjs dead code | [CONFIRMED]               | Low      | 1–2h   | Low (cleanup, defer)               |
+| 4   | knowledge-handlers.cjs dead code | **CLOSED** — backend handler + frontend panel + human-tester specs (branch cleanup/remove-legacy-knowledge-handlers) | Low      | 1–2h   | Low (cleanup, defer)               |
 
 ---
 

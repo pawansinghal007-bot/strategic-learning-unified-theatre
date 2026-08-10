@@ -9,10 +9,6 @@ function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
 }
 
-function exists(rel) {
-  return fs.existsSync(path.join(root, rel));
-}
-
 describe("Sprint 53 — triage backend cross-surface regression", () => {
   it("triage.ts exports all 5 original helpers plus Sprint 52 additions", () => {
     const content = read("src/security/security-overview/triage.ts");
@@ -95,12 +91,6 @@ describe("Sprint 53 — IPC surface cross-surface regression", () => {
     expect(content).toContain("risks:scan:dependency");
     expect(content).toContain("risks:scan:image");
   });
-
-  it("knowledge-handlers.cjs registers knowledge IPC channels", () => {
-    const content = read("electron-ui/ipc/knowledge-handlers.cjs");
-    expect(content).toContain("knowledge:ingest");
-    expect(content).toContain("knowledge:search");
-  });
 });
 
 describe("Sprint 53 — preload cross-surface regression", () => {
@@ -123,11 +113,10 @@ describe("Sprint 53 — preload cross-surface regression", () => {
     }
   });
 
-  it("preload exposes secrets, workspaceRisks, workspaceKnowledge, workspaceQuota", () => {
+  it("preload exposes secrets, workspaceRisks, and workspaceQuota", () => {
     const content = read("electron-ui/preload.cjs");
     expect(content).toContain('exposeInMainWorld("secrets"');
     expect(content).toContain('exposeInMainWorld("workspaceRisks"');
-    expect(content).toContain('exposeInMainWorld("workspaceKnowledge"');
     expect(content).toContain('exposeInMainWorld("workspaceQuota"');
   });
 
@@ -135,12 +124,6 @@ describe("Sprint 53 — preload cross-surface regression", () => {
     const content = read("electron-ui/preload.cjs");
     expect(content).toContain("risks:scan:dependency");
     expect(content).toContain("risks:scan:image");
-  });
-
-  it("preload workspaceKnowledge exposes ingest and search", () => {
-    const content = read("electron-ui/preload.cjs");
-    expect(content).toContain("knowledge:ingest");
-    expect(content).toContain("knowledge:search");
   });
 });
 
@@ -217,14 +200,9 @@ describe("Sprint 53 — knowledge layer cross-surface regression", () => {
     expect(content).toContain("embedTextBatch");
   });
 
-  it("knowledge IPC handler file exists", () => {
-    expect(exists("electron-ui/ipc/knowledge-handlers.cjs")).toBe(true);
-  });
-
-  it("main.cjs registers all security and knowledge handlers", () => {
+  it("main.cjs registers all security handlers", () => {
     const content = read("electron-ui/main.cjs");
     expect(content).toContain("registerSecurityOverviewHandlers");
     expect(content).toContain("registerRisksHandlers");
-    expect(content).toContain("registerKnowledgeHandlers");
   });
 });

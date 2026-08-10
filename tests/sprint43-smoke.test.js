@@ -247,17 +247,6 @@ describe("Sprint 43 smoke tests — file surface", () => {
     expect(source).toContain("searchChunks");
   });
 
-  it("knowledge-handlers.cjs contains normalizeHit and toScoreNumber", () => {
-    const source = readFileSync(
-      join(process.cwd(), "electron-ui/ipc/knowledge-handlers.cjs"),
-      "utf-8",
-    );
-    expect(source).toContain("normalizeHit");
-    expect(source).toContain("toScoreNumber");
-    expect(source).toContain("knowledge:ingest");
-    expect(source).toContain("knowledge:search");
-  });
-
   it("handlers.cjs llm:ask block contains RAG retrieval", () => {
     const source = readFileSync(
       join(process.cwd(), "electron-ui/ipc/handlers.cjs"),
@@ -278,32 +267,6 @@ describe("Sprint 43 smoke tests — file surface", () => {
     expect(source).toContain("catch");
   });
 
-  it("preload exposes buildPromptContext on workspaceKnowledge", () => {
-    const source = readFileSync(
-      join(process.cwd(), "electron-ui/preload.cjs"),
-      "utf-8",
-    );
-    expect(source).toContain("buildPromptContext");
-    expect(source).toContain("knowledge:search");
-  });
-
-  it("preload preserves Sprint 42 workspaceKnowledge methods", () => {
-    const source = readFileSync(
-      join(process.cwd(), "electron-ui/preload.cjs"),
-      "utf-8",
-    );
-    expect(source).toContain("knowledge:ingest");
-    expect(source).toContain("knowledge:search");
-  });
-
-  it("types.d.ts declares buildPromptContext on workspaceKnowledge", () => {
-    const source = readFileSync(
-      join(process.cwd(), "src/ui/types.d.ts"),
-      "utf-8",
-    );
-    expect(source).toContain("buildPromptContext");
-  });
-
   it("types.d.ts llm.ask return type includes optional knowledge array", () => {
     const source = readFileSync(
       join(process.cwd(), "src/ui/types.d.ts"),
@@ -320,14 +283,6 @@ describe("Sprint 43 smoke tests — file surface", () => {
       "utf-8",
     );
     expect(source).toContain("registerAuditHandlers");
-  });
-
-  it("main.cjs still registers knowledge handlers — no regression", () => {
-    const source = readFileSync(
-      join(process.cwd(), "electron-ui/main.cjs"),
-      "utf-8",
-    );
-    expect(source).toContain("registerKnowledgeHandlers");
   });
 
   it("audit-handlers.cjs still exposes Sprint 38 audit exports — no regression", () => {

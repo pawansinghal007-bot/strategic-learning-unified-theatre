@@ -415,51 +415,6 @@ declare global {
         reviewNote?: string,
       ) => Promise<any>;
     };
-    workspaceKnowledge: {
-      ingest: (baseDir?: string, featureArea?: string) => Promise<{ ok: true }>;
-      search: (
-        queryText: string,
-        options?: {
-          limit?: number;
-          filter?: string;
-          minScore?: number;
-        },
-      ) => Promise<
-        Array<{
-          chunk_id: string;
-          doc_id: string;
-          source_type: string;
-          sprint: number;
-          feature_area: string;
-          path: string;
-          section: string;
-          importance: number;
-          score: number;
-          text?: string;
-        }>
-      >;
-      buildPromptContext: (
-        queryText: string,
-        options?: {
-          limit?: number;
-          filter?: string;
-          minScore?: number;
-        },
-      ) => Promise<
-        Array<{
-          chunk_id: string;
-          doc_id: string;
-          source_type: string;
-          sprint: number;
-          feature_area: string;
-          path: string;
-          section: string;
-          importance: number;
-          score: number;
-          text?: string;
-        }>
-      >;
-    };
     llm: {
       status: () => Promise<any>;
       setup: (opts: any) => Promise<any>;

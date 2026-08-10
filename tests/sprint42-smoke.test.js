@@ -99,46 +99,6 @@ describe("Sprint 42 smoke tests — file surface", () => {
     expect(content).toContain("parseSprintNumberFromFilename");
   });
 
-  it("knowledge-handlers.cjs exists and registers knowledge:ingest and knowledge:search", () => {
-    const content = readFileSync(
-      join(process.cwd(), "electron-ui/ipc/knowledge-handlers.cjs"),
-      "utf-8",
-    );
-    expect(content).toContain("knowledge:ingest");
-    expect(content).toContain("knowledge:search");
-    expect(content).toContain("registerKnowledgeHandlers");
-  });
-
-  it("preload exposes workspaceKnowledge namespace", () => {
-    const content = readFileSync(
-      join(process.cwd(), "electron-ui/preload.cjs"),
-      "utf-8",
-    );
-    expect(content).toContain(
-      'contextBridge.exposeInMainWorld("workspaceKnowledge"',
-    );
-    expect(content).toContain("knowledge:ingest");
-    expect(content).toContain("knowledge:search");
-  });
-
-  it("types.d.ts declares workspaceKnowledge interface", () => {
-    const content = readFileSync(
-      join(process.cwd(), "src/ui/types.d.ts"),
-      "utf-8",
-    );
-    expect(content).toContain("workspaceKnowledge:");
-    expect(content).toContain("ingest:");
-    expect(content).toContain("search:");
-  });
-
-  it("dashboard has knowledge panel elements", () => {
-    const html = loadDashboardSurface();
-    expect(html).toContain("knowledge-ingest");
-    expect(html).toContain("knowledge-search");
-    expect(html).toContain("globalThis.workspaceKnowledge.ingest");
-    expect(html).toContain("globalThis.workspaceKnowledge.search");
-  });
-
   it("dashboard preserves Sprint 25–41 compatibility strings", () => {
     const html = loadDashboardSurface();
     expect(html).toContain("Workspace Analytics");
@@ -147,14 +107,6 @@ describe("Sprint 42 smoke tests — file surface", () => {
     expect(html).toContain("Workspace Quotas");
     expect(html).toContain("metric-success-rate");
     expect(html).toContain("workspaceRouting.analytics");
-  });
-
-  it("main.cjs registers knowledge handlers", () => {
-    const content = readFileSync(
-      join(process.cwd(), "electron-ui/main.cjs"),
-      "utf-8",
-    );
-    expect(content).toContain("registerKnowledgeHandlers");
   });
 
   it("src/knowledge/index.ts barrel export exists", () => {

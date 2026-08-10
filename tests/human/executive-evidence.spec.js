@@ -47,19 +47,6 @@ test.describe("Human Tester 4 — executive evidence flows", () => {
     ).toBeVisible();
   });
 
-  test("shows knowledge capability surfaces", async () => {
-    await expect(page.locator('[data-testid="knowledge-panel"]')).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-query-input"]'),
-    ).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-search-btn"]'),
-    ).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-output"]'),
-    ).toBeVisible();
-  });
-
   test("core executive metrics remain visible", async () => {
     await expect(page.locator('[data-testid="metric-total"]')).toBeVisible();
     await expect(
