@@ -1325,6 +1325,76 @@ AI explanation idle. Run baseline comparison first.</pre
       <pre id="routing-history-output">—</pre>
     </div>
 
+    <div
+      class="panel"
+      id="knowledge-panel"
+      data-testid="knowledge-panel"
+      data-evidence-surface="knowledge"
+      data-proof-surface="knowledge"
+      data-review-surface="knowledge"
+      data-walkthrough-surface="knowledge"
+      data-compliance-surface="knowledge"
+      data-panel-readiness="ready"
+    >
+      <h3>Knowledge Layer</h3>
+      <div class="row">
+        <input
+          id="knowledge-workspace-id"
+          placeholder="Workspace ID (optional)"
+        />
+        <input
+          id="knowledge-repo-path"
+          placeholder="Repo path for ingest (optional)"
+        />
+      </div>
+      <div class="row">
+        <button id="knowledge-ingest-btn">Ingest Knowledge</button>
+      </div>
+      <div class="row">
+        <input
+          id="knowledge-query"
+          placeholder="Search query"
+        />
+        <input
+          id="knowledge-filter"
+          placeholder="Filter (optional)"
+        />
+        <input
+          id="knowledge-min-score"
+          type="number"
+          step="0.01"
+          min="0"
+          max="1"
+          placeholder="Min score (0–1)"
+        />
+      </div>
+      <div class="row">
+        <button id="knowledge-search-btn">Search Knowledge</button>
+      </div>
+      <pre
+        id="knowledge-output"
+        data-testid="knowledge-output"
+        data-evidence-category="knowledge"
+        data-proof-surface="knowledge"
+        data-review-surface="knowledge"
+      >Knowledge search idle.</pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Score</th>
+              <th>Sprint</th>
+              <th>Feature Area</th>
+              <th>Path</th>
+              <th>Section</th>
+              <th>Text</th>
+            </tr>
+          </thead>
+          <tbody id="knowledge-results-body"></tbody>
+        </table>
+      </div>
+    </div>
+
     <script type="module" src="./dashboard.js"></script>
   </body>
 </html>
