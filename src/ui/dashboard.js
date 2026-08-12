@@ -1915,12 +1915,8 @@ export function initDashboard() {
   // secrets-scan-btn
   // secrets-findings-body
   // secrets-summary-output
-  // knowledge-filter
-  // knowledge-results-body
-  // Score (column header)
-  // row.score.toFixed(3)
   // globalThis.secrets.scan
-  // globalThis.workspaceKnowledge.search
+  // Knowledge Layer panel removed in PR #25 (dead Milvus-era code)
   // Sprint 59 compatibility strings:
   // data-testid="executive-walkthrough-panel"
   // data-testid="executive-walkthrough-title"
@@ -1944,7 +1940,7 @@ export function initDashboard() {
   // data-walkthrough-surface="audit"
   // data-walkthrough-surface="security"
   // data-walkthrough-surface="security-drift"
-  // data-walkthrough-surface="knowledge-panel"
+  // Knowledge panel walkthrough surface removed in PR #25
   // data-demo-mode
   // data-walkthrough-step
   // data-proof-summary-state

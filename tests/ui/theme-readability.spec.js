@@ -36,7 +36,7 @@ test.describe("Human Tester 8 theme readability", () => {
       "local-ai-status-panel",
       "security-overview-panel",
       "security-drift-panel",
-      "knowledge-panel",
+      // knowledge-panel removed in PR #25 (dead Milvus-era code)
     ];
     for (const id of ids) {
       await expect(page.locator(`[data-testid="${id}"]`)).toBeVisible();
@@ -47,7 +47,7 @@ test.describe("Human Tester 8 theme readability", () => {
     const ids = [
       "routing-summary-output",
       "timeline-output",
-      "knowledge-output",
+      // knowledge-output removed in PR #25 (dead Milvus-era code)
       "proof-state-output",
       "walkthrough-output",
       "proof-summary-output",

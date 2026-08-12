@@ -61,10 +61,10 @@ describe("Sprint 45 smoke tests — file surface", () => {
     expect(text).toContain('ipcRenderer.invoke("risks:scan:image"');
   });
 
-  it("preload preserves Sprint 44 secrets and Sprint 43 knowledge namespaces", () => {
+  it("preload preserves Sprint 44 secrets namespace", () => {
     const text = read("electron-ui/preload.cjs");
     expect(text).toContain('exposeInMainWorld("secrets"');
-    expect(text).toContain('exposeInMainWorld("workspaceKnowledge"');
+    // workspaceKnowledge was removed in PR #25 (dead Milvus-era code); absence is correct
   });
 
   it("types.d.ts declares RiskFinding interface", () => {
@@ -107,11 +107,11 @@ describe("Sprint 45 smoke tests — file surface", () => {
     expect(text).toContain("globalThis.secrets.scan");
   });
 
-  it("dashboard preserves Sprint 44 Knowledge panel compatibility strings", () => {
+  it("dashboard preserves Sprint 44 Knowledge panel removal (Knowledge Layer absent)", () => {
     const text = loadDashboardSurface();
-    expect(text).toContain("Knowledge Layer");
-    expect(text).toContain("knowledge-filter");
-    expect(text).toContain("knowledge-results-body");
+    // Knowledge Layer panel was removed in PR #25 (dead Milvus-era code)
+    expect(text).not.toContain("knowledge-filter");
+    expect(text).not.toContain("knowledge-results-body");
   });
 
   it("dashboard preserves Sprint 43 and earlier compatibility strings", () => {
@@ -129,10 +129,10 @@ describe("Sprint 45 smoke tests — file surface", () => {
     expect(text).toContain("audit:exportHtmlReport");
   });
 
-  it("main.cjs still registers audit, knowledge, and secrets handlers — no regression", () => {
+  it("main.cjs still registers audit and secrets handlers — no regression", () => {
     const text = read("electron-ui/main.cjs");
     expect(text).toContain("registerAuditHandlers");
-    expect(text).toContain("registerKnowledgeHandlers");
+    // Knowledge handlers were removed in PR #25 (dead Milvus-era code); absence is correct
     expect(text).toContain("registerSecretsHandlers");
   });
 });

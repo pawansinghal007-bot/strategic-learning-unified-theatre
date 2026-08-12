@@ -59,9 +59,8 @@ describe("Sprint 57 Human Tester 4 — regression guard", () => {
       expect(dashboard).toContain('data-evidence-surface="security-drift"');
     });
 
-    it("knowledge-panel has evidence-surface attribute", () => {
-      expect(dashboard).toContain('data-testid="knowledge-panel"');
-      expect(dashboard).toContain('data-evidence-surface="knowledge"');
+    it("knowledge-panel is absent (removed in PR #25 — dead Milvus-era code)", () => {
+      expect(dashboard).not.toContain('data-testid="knowledge-panel"');
     });
 
     it("audit-trail-panel has evidence-surface attribute", () => {
@@ -81,9 +80,8 @@ describe("Sprint 57 Human Tester 4 — regression guard", () => {
       expect(dashboard).toContain('data-evidence-category="traceability"');
     });
 
-    it("knowledge-output has evidence-category knowledge", () => {
-      expect(dashboard).toContain('data-testid="knowledge-output"');
-      expect(dashboard).toContain('data-evidence-category="knowledge"');
+    it("knowledge-output is absent (removed in PR #25 — dead Milvus-era code)", () => {
+      expect(dashboard).not.toContain('data-testid="knowledge-output"');
     });
   });
 
@@ -109,12 +107,12 @@ describe("Sprint 57 Human Tester 4 — regression guard", () => {
       expect(content).toContain('[data-testid="local-ai-status-panel"]');
     });
 
-    it("theme spec covers evidence surfaces", () => {
+    it("theme spec covers evidence surfaces (knowledge-panel removed)", () => {
       expect(fs.existsSync(themeSpecPath)).toBe(true);
       const content = fs.readFileSync(themeSpecPath, "utf8");
       expect(content).toContain("executive-evidence-panel");
       expect(content).toContain("security-overview-panel");
-      expect(content).toContain("knowledge-panel");
+      // knowledge-panel removed from theme spec in PR #25 test sweep completion
     });
 
     it("executive evidence spec covers pitch-critical surfaces", () => {
@@ -122,7 +120,7 @@ describe("Sprint 57 Human Tester 4 — regression guard", () => {
       expect(content).toContain("routing-summary-output");
       expect(content).toContain("timeline-output");
       expect(content).toContain("security-drift-panel");
-      expect(content).toContain("knowledge-output");
+      // knowledge-output removed from evidence spec in PR #25 test sweep completion
     });
   });
 });

@@ -67,8 +67,8 @@ describe("Sprint 58 Human Tester 5 — regression guard", () => {
       expect(dashboard).toContain('data-proof-surface="timeline"');
     });
 
-    it("knowledge-output has proof-surface knowledge", () => {
-      expect(dashboard).toContain('data-proof-surface="knowledge"');
+    it("knowledge-output is absent (removed in PR #25 — dead Milvus-era code)", () => {
+      expect(dashboard).not.toContain('data-proof-surface="knowledge"');
     });
 
     it("security-overview-panel has proof-surface security-overview", () => {
@@ -140,7 +140,7 @@ describe("Sprint 58 Human Tester 5 — regression guard", () => {
       expect(content).toContain("capture-proof-state-btn");
       expect(content).toContain("Proof Captured");
       expect(content).toContain("routing-summary-output");
-      expect(content).toContain("knowledge-output");
+      // knowledge-output removed from proof spec in PR #25 test sweep completion
       expect(content).toContain("timeline-output");
     });
   });

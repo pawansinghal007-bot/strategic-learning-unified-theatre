@@ -38,7 +38,7 @@ describe("Sprint 61 Human Tester 8 regression guard", () => {
     expect(dashboard).toContain('data-review-surface="proof-summary"');
     expect(dashboard).toContain('data-review-surface="governance"');
     expect(dashboard).toContain('data-review-surface="timeline"');
-    expect(dashboard).toContain('data-review-surface="knowledge"');
+    // data-review-surface="knowledge" was on the Knowledge panel removed in PR #25
   });
 
   it("preserves timeline-output min-height fix from Sprint 59", () => {
