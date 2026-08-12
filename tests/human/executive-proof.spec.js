@@ -80,9 +80,6 @@ test.describe("Human Tester 8 — executive proof interactions", () => {
     await expect(
       page.locator('[data-testid="audit-trail-panel"]'),
     ).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-output"]'),
-    ).toBeVisible();
   });
 
   test("drift review updates proof state", async () => {

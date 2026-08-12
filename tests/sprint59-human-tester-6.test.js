@@ -41,7 +41,7 @@ describe("Sprint 59 Human Tester 6 regression guard", () => {
     expect(dashboard).toContain('data-walkthrough-surface="audit"');
     expect(dashboard).toContain('data-walkthrough-surface="security"');
     expect(dashboard).toContain('data-walkthrough-surface="security-drift"');
-    expect(dashboard).toContain('data-walkthrough-surface="knowledge-panel"');
+    // knowledge-panel walkthrough surface removed in PR #25 (dead Milvus-era code)
   });
 
   it("playwright specs exist", () => {

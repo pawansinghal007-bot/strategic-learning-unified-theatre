@@ -1745,77 +1745,6 @@ export function initDashboard() {
       contextOutput.textContent = prompt ?? "(no context)";
     });
 
-  // ─── Knowledge Layer handlers ─────────────────────────────────────────────
-
-  document
-    .getElementById("knowledge-ingest-btn")
-    ?.addEventListener("click", async () => {
-      const knowledgeOutput = document.getElementById("knowledge-output");
-      if (knowledgeOutput) knowledgeOutput.textContent = "Ingesting knowledge...";
-      try {
-        const workspaceId =
-          document.getElementById("knowledge-workspace-id")?.value?.trim() ||
-          undefined;
-        const repoPath =
-          document.getElementById("knowledge-repo-path")?.value?.trim() ||
-          undefined;
-        const result = await globalThis.workspaceKnowledge.ingest({
-          workspaceId: workspaceId ?? null,
-          repoPath: repoPath ?? null,
-        });
-        if (knowledgeOutput)
-          knowledgeOutput.textContent = JSON.stringify(result, null, 2);
-      } catch (err) {
-        if (knowledgeOutput) knowledgeOutput.textContent = String(err);
-      }
-    });
-
-  document
-    .getElementById("knowledge-search-btn")
-    ?.addEventListener("click", async () => {
-      const knowledgeOutput = document.getElementById("knowledge-output");
-      const knowledgeResultsBody = document.getElementById("knowledge-results-body");
-      const query =
-        document.getElementById("knowledge-query")?.value?.trim() || "";
-      const filter =
-        document.getElementById("knowledge-filter")?.value?.trim() || undefined;
-      const minScoreRaw =
-        document.getElementById("knowledge-min-score")?.value?.trim();
-      const minScore =
-        minScoreRaw && minScoreRaw !== "" ? Number(minScoreRaw) : undefined;
-      if (!query) {
-        if (knowledgeOutput) knowledgeOutput.textContent = "Enter a search query.";
-        return;
-      }
-      if (knowledgeOutput) knowledgeOutput.textContent = "Searching knowledge...";
-      if (knowledgeResultsBody) knowledgeResultsBody.innerHTML = "";
-      try {
-        const result = await globalThis.workspaceKnowledge.search(query, {
-          filter: options?.filter ?? undefined,
-          minScore: options?.minScore ?? undefined,
-          limit: 20,
-        });
-        if (knowledgeOutput)
-          knowledgeOutput.textContent = JSON.stringify(result, null, 2);
-        if (knowledgeResultsBody) {
-          for (const row of result?.hits ?? []) {
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td>${row.score.toFixed(3)}</td>
-              <td>${row.sprint ?? ""}</td>
-              <td>${row.featurearea ?? ""}</td>
-              <td>${row.path ?? ""}</td>
-              <td>${row.section ?? ""}</td>
-              <td>${(row.text ?? "").slice(0, 120)}</td>
-            `;
-            knowledgeResultsBody.appendChild(tr);
-          }
-        }
-      } catch (err) {
-        if (knowledgeOutput) knowledgeOutput.textContent = String(err);
-      }
-    });
-
   // Sprint compatibility block
   // Sprint 58 — executive-proof-panel
   // Sprint 58 — executive-proof-title
@@ -1986,12 +1915,8 @@ export function initDashboard() {
   // secrets-scan-btn
   // secrets-findings-body
   // secrets-summary-output
-  // knowledge-filter
-  // knowledge-results-body
-  // Score (column header)
-  // row.score.toFixed(3)
   // globalThis.secrets.scan
-  // globalThis.workspaceKnowledge.search
+  // Knowledge Layer panel removed in PR #25 (dead Milvus-era code)
   // Sprint 59 compatibility strings:
   // data-testid="executive-walkthrough-panel"
   // data-testid="executive-walkthrough-title"
@@ -2015,7 +1940,7 @@ export function initDashboard() {
   // data-walkthrough-surface="audit"
   // data-walkthrough-surface="security"
   // data-walkthrough-surface="security-drift"
-  // data-walkthrough-surface="knowledge-panel"
+  // Knowledge panel walkthrough surface removed in PR #25
   // data-demo-mode
   // data-walkthrough-step
   // data-proof-summary-state
@@ -2067,7 +1992,6 @@ export function initDashboard() {
   // data-review-surface="proof-summary"
   // data-review-surface="governance"
   // data-review-surface="timeline"
-  // data-review-surface="knowledge"
 } // end initDashboard
 
 initDashboard();

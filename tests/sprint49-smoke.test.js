@@ -144,7 +144,7 @@ describe("Sprint 49 smoke tests — file surface", () => {
   it("main.cjs still registers all handlers — no regression", () => {
     const text = read("electron-ui/main.cjs");
     expect(text).toContain("registerAuditHandlers");
-    expect(text).toContain("registerKnowledgeHandlers");
+    // Knowledge handlers removed in PR #25 (dead Milvus-era code); absence is correct
     expect(text).toContain("registerSecretsHandlers");
     expect(text).toContain("registerRisksHandlers");
     expect(text).toContain("registerSecurityOverviewHandlers");

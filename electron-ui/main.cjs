@@ -24,9 +24,6 @@ const {
   registerWorkspaceReportHandlers,
 } = require("./ipc/workspace-report-handlers.cjs");
 const { registerAuditHandlers } = require("./ipc/audit-handlers.cjs");
-const {
-  registerKnowledgeHandlers,
-} = require("./ipc/knowledge-handlers.cjs");
 const { registerSecretsHandlers } = require("./ipc/secrets-handlers.cjs");
 const { registerRisksHandlers } = require("./ipc/risks-handlers.cjs");
 const {
@@ -595,7 +592,6 @@ app.whenReady().then(async () => {
     registerWorkspaceRoutingHandlers();
     registerWorkspaceReportHandlers();
     registerAuditHandlers();
-    registerKnowledgeHandlers();
     registerSecretsHandlers();
     registerRisksHandlers();
     registerSecurityOverviewHandlers();

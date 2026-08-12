@@ -46,13 +46,6 @@ describe("Sprint 44 smoke tests — file surface", () => {
     expect(text).toContain('ipcRenderer.invoke("secrets:scan"');
   });
 
-  it("preload preserves Sprint 43 workspaceKnowledge methods", () => {
-    const text = read("electron-ui/preload.cjs");
-    expect(text).toContain("knowledge:ingest");
-    expect(text).toContain("knowledge:search");
-    expect(text).toContain("buildPromptContext");
-  });
-
   it("types.d.ts declares Window.secrets with scan method", () => {
     const text = read("src/ui/types.d.ts");
     expect(text).toContain("secrets:");
@@ -60,20 +53,6 @@ describe("Sprint 44 smoke tests — file surface", () => {
     expect(text).toContain("secretPreview: string | null");
     expect(text).toContain("baselineMatched: boolean");
     expect(text).toContain("suppressionReason: string | null");
-  });
-
-  it("types.d.ts workspaceKnowledge.search includes filter and minScore", () => {
-    const text = read("src/ui/types.d.ts");
-    expect(text).toContain("filter?: string");
-    expect(text).toContain("minScore?: number");
-  });
-
-  it("knowledge-handlers.cjs supports filter passthrough", () => {
-    const text = read("electron-ui/ipc/knowledge-handlers.cjs");
-    expect(text).toContain("filter: options?.filter ?? undefined");
-    expect(text).toContain("options?.minScore");
-    expect(text).toContain("normalizeHit");
-    expect(text).toContain("toScoreNumber");
   });
 
   it("dashboard includes Secrets Scanning panel", () => {
@@ -85,18 +64,8 @@ describe("Sprint 44 smoke tests — file surface", () => {
     expect(text).toContain("globalThis.secrets.scan");
   });
 
-  it("dashboard Knowledge panel shows score column and filter input", () => {
-    const text = loadDashboardSurface();
-    expect(text).toContain("knowledge-filter");
-    expect(text).toContain("knowledge-results-body");
-    expect(text).toContain("<th>Score</th>");
-    expect(text).toContain("row.score.toFixed(3)");
-  });
-
   it("dashboard preserves Sprint 43 compatibility strings", () => {
     const text = loadDashboardSurface();
-    expect(text).toContain("Knowledge Layer");
-    expect(text).toContain("knowledge-ingest-btn");
     expect(text).toContain("Workspace Quotas");
     expect(text).toContain("Audit Trail");
     expect(text).toContain("Workspace Approvals");
@@ -111,9 +80,9 @@ describe("Sprint 44 smoke tests — file surface", () => {
     expect(text).toContain("audit:exportHtmlReport");
   });
 
-  it("main.cjs still registers audit and knowledge handlers — no regression", () => {
+  it("main.cjs still registers audit handlers — no regression", () => {
     const text = read("electron-ui/main.cjs");
     expect(text).toContain("registerAuditHandlers");
-    expect(text).toContain("registerKnowledgeHandlers");
+    // Knowledge handlers were removed in PR #25 (dead Milvus-era code); absence is correct
   });
 });
