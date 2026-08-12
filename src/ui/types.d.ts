@@ -149,42 +149,7 @@ declare global {
     raw?: any;
   }
 
-  interface KnowledgeHit {
-    id: string;
-    docid: string;
-    sourcetype: string;
-    sprint: number | null;
-    featurearea: string;
-    path: string;
-    section: string;
-    importance: number;
-    score: number;
-    text: string;
-  }
-
   interface Window {
-    workspaceKnowledge: {
-      ingest: (payload: {
-        workspaceId?: string | null;
-        repoPath?: string | null;
-        sprintHistory?: string | null;
-      }) => Promise<{ ok: boolean; count?: number; error?: string }>;
-      search: (
-        query: string,
-        options?: {
-          workspaceId?: string;
-          limit?: number;
-          filter?: string;
-          minScore?: number;
-        },
-      ) => Promise<{ ok: boolean; query: string; hits: KnowledgeHit[] }>;
-      buildPromptContext: (payload: {
-        workspaceId?: string | null;
-        query: string;
-        limit?: number;
-        minScore?: number;
-      }) => Promise<{ ok: boolean; context: string; hits: KnowledgeHit[] }>;
-    };
     workspaceRisks: {
       scanDependency: (
         basePath: string,

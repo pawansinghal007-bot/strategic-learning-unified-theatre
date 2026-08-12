@@ -45,9 +45,6 @@ test.describe("Human Tester 4 — executive evidence flows", () => {
     await expect(
       page.locator('[data-testid="security-drift-panel"]'),
     ).toBeVisible();
-    await expect(
-      page.locator('[data-testid="knowledge-output"]'),
-    ).toBeVisible();
   });
 
   test("core executive metrics remain visible", async () => {
